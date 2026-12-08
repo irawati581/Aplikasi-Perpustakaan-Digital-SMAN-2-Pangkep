@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Sistem Informasi Perpustakaan Digital SMAN 2 Pangkep">
+  <title>Perpustakaan Digital — SMAN 2 Pangkep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-decoration decoration-one"></div>
+    <div class="login-decoration decoration-two"></div>
+    <div class="login-card">
+      <a class="brand login-brand" href="#" aria-label="Beranda">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5c4.4-1.6 8-.8 11 1.8v14c-3-2.6-6.6-3.4-11-1.8v-14Zm22 0c-4.4-1.6-8-.8-11 1.8v14c3-2.6 6.6-3.4 11-1.8v-14Z"/><path d="M16 10.3v14"/></svg></span>
+        <span><strong>pustaka<span>ku</span></strong><small>SMAN 2 PANGKEP</small></span>
+      </a>
+      <div class="login-copy">
+        <span class="eyebrow">SELAMAT DATANG KEMBALI</span>
+        <h1>Ruang untuk<br>terus <span>bertumbuh.</span></h1>
+        <p>Masuk ke perpustakaan digital sekolah dan temukan pengetahuan baru setiap hari.</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="username">Username</label>
+        <div class="input-wrap"><span class="input-icon">♙</span><input id="username" name="username" autocomplete="username" placeholder="Masukkan username" value="admin" required></div>
+        <label for="password">Kata sandi</label>
+        <div class="input-wrap"><span class="input-icon">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" value="admin123" required><button class="password-toggle" type="button" aria-label="Tampilkan kata sandi">◉</button></div>
+        <label for="loginRole">Masuk sebagai</label>
+        <div class="input-wrap role-wrap"><span class="input-icon">♧</span><select id="loginRole"><option value="admin">Admin / Pustakawan</option><option value="member">Siswa / Guru</option></select><span class="select-arrow">⌄</span></div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="button button-primary login-submit" type="submit">Masuk ke perpustakaan <span>→</span></button>
+      </form>
+      <p class="login-hint">Demo: <strong>admin / admin123</strong> &nbsp;·&nbsp; Siswa/Guru: username apa saja, kata sandi apa saja</p>
+      <div class="login-footer"><span>© 2025 Perpustakaan SMAN 2 Pangkep</span><span>Belajar. Berkembang. Berdampak.</span></div>
+    </div>
+    <div class="login-aside"><div class="aside-orbit orbit-a"></div><div class="aside-orbit orbit-b"></div><div class="aside-book"> <span>✦</span><div class="book-shape"><i></i><i></i><i></i></div></div><div class="aside-quote"><span>“</span><p>Membaca adalah jendela<br>menuju dunia yang lebih luas.</p><small>— Perpustakaan SMAN 2 Pangkep</small></div><div class="aside-bottom"><span>✦&nbsp; 1.240+ koleksi buku</span><span>✦&nbsp; Akses kapan saja</span></div></div>
+  </section>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#" data-page="dashboard">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5c4.4-1.6 8-.8 11 1.8v14c-3-2.6-6.6-3.4-11-1.8v-14Zm22 0c-4.4-1.6-8-.8-11 1.8v14c3-2.6 6.6-3.4 11-1.8v-14Z"/><path d="M16 10.3v14"/></svg></span>
+        <span><strong>pustaka<span>ku</span></strong><small>SMAN 2 PANGKEP</small></span>
+      </a>
+      <div class="school-switch"><span class="school-avatar">S</span><span><strong>Perpustakaan</strong><small>SMAN 2 Pangkep</small></span><span class="switch-chevron">⌄</span></div>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="catalog"><span class="nav-icon">▤</span>Katalog Buku<span class="nav-count">1.2k</span></button>
+        <button class="nav-item" data-page="members"><span class="nav-icon">♙</span>Data Anggota</button>
+        <button class="nav-item" data-page="loans"><span class="nav-icon">⇄</span>Sirkulasi<span class="nav-badge">4</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Laporan</button>
+      </nav>
+      <div class="nav-label secondary-label">PREFERENSI</div>
+      <nav class="main-nav" aria-label="Preferensi">
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
+        <button class="nav-item" id="helpButton"><span class="nav-icon">?</span>Pusat Bantuan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><div class="help-art">✦</div><strong>Butuh bantuan?</strong><p>Tim kami siap membantu Anda.</p><button id="helpContact">Hubungi kami <span>→</span></button></div>
+        <button class="profile-button" id="profileButton"><span class="profile-avatar" id="profileAvatar">RA</span><span class="profile-text"><strong id="profileName">Rahma Aulia</strong><small id="profileRole">Administrator</small></span><span class="profile-menu">···</span></button>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button><div class="breadcrumb"><span>Perpustakaan</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div></div>
+        <div class="topbar-right"><div class="date-display"><span>◷</span><span id="currentDate">Senin, 12 Mei 2025</span></div><button class="icon-button notification-button" aria-label="Notifikasi" id="notificationButton">♧<i></i></button><span class="topbar-divider"></span><button class="top-avatar" id="topAvatar">RA</button></div>
+      </header>
+      <div class="page-content">
+        <section class="page-view active" id="page-dashboard">
+          <div class="welcome-row"><div><div class="eyebrow" id="dashboardDate">SENIN, 12 MEI 2025 <span class="sun-icon">☀</span></div><h1>Selamat pagi, <span id="welcomeName">Rahma</span> <span class="wave">✦</span></h1><p>Semoga harimu menyenangkan. Ini ringkasan perpustakaan hari ini.</p></div><button class="button button-primary" id="quickLoanButton"><span>＋</span> Catat peminjaman</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span>Total Buku</span><span class="stat-icon blue-icon">▤</span></div><div class="stat-number" id="statBooks">1.248</div><div class="stat-foot"><span class="trend up">↗ 8,2%</span><span>dari bulan lalu</span></div><div class="sparkline spark-blue">▁▂▁▃▂▄▃▅▄▆</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Total Judul</span><span class="stat-icon green-icon">▧</span></div><div class="stat-number" id="statTitles">864</div><div class="stat-foot"><span class="trend up">↗ 4,6%</span><span>dari bulan lalu</span></div><div class="sparkline spark-green">▁▂▂▃▂▄▃▅▆▅</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Total Anggota</span><span class="stat-icon violet-icon">♙</span></div><div class="stat-number" id="statMembers">386</div><div class="stat-foot"><span class="trend up">↗ 12,5%</span><span>dari bulan lalu</span></div><div class="sparkline spark-violet">▁▁▂▃▂▃▄▃▅▆</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Sedang Dipinjam</span><span class="stat-icon orange-icon">⇄</span></div><div class="stat-number" id="statBorrowed">42</div><div class="stat-foot"><span class="trend neutral">● aktif</span><span>saat ini</span></div><div class="sparkline spark-orange">▅▄▅▃▄▂▃▂▃▁</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Buku Terlambat</span><span class="stat-icon red-icon">◷</span></div><div class="stat-number" id="statOverdue">4</div><div class="stat-foot"><span class="trend down">↓ 2 buku</span><span>perlu ditindaklanjuti</span></div><div class="sparkline spark-red">▆▅▇▄▅▃▅▂▃▁</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Rusak / Hilang</span><span class="stat-icon gray-icon">⚑</span></div><div class="stat-number" id="statDamaged">3</div><div class="stat-foot"><span class="trend neutral">● tercatat</span><span>semester ini</span></div><div class="sparkline spark-gray">▁▂▁▂▃▂▂▃▂▃</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel chart-panel"><div class="panel-heading"><div><h2>Aktivitas Perpustakaan</h2><p>Tren peminjaman dan pengembalian buku</p></div><select id="chartPeriod" class="small-select" aria-label="Periode grafik"><option>6 bulan terakhir</option><option>12 bulan terakhir</option></select></div><div class="chart-legend"><span><i class="legend-dot borrow-dot"></i>Peminjaman</span><span><i class="legend-dot return-dot"></i>Pengembalian</span></div><div class="chart-wrap"><div class="chart-y-labels"><span>160</span><span>120</span><span>80</span><span>40</span><span>0</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><svg id="activityChart" viewBox="0 0 720 200" preserveAspectRatio="none" role="img" aria-label="Grafik peminjaman dan pengembalian bulanan"></svg><div class="chart-x-labels" id="chartLabels"></div></div></div></section>
+            <section class="panel category-panel"><div class="panel-heading"><div><h2>Koleksi Kategori</h2><p>Distribusi koleksi buku</p></div><button class="more-button" aria-label="Lihat lainnya">···</button></div><div class="donut-wrap"><div class="donut-chart"><div class="donut-center"><strong>1.248</strong><small>Total buku</small></div></div></div><div class="category-legend"><div><i class="cat-blue"></i><span>Pelajaran</span><strong>42%</strong></div><div><i class="cat-green"></i><span>Fiksi & Sastra</span><strong>26%</strong></div><div><i class="cat-yellow"></i><span>Pengetahuan</span><strong>18%</strong></div><div><i class="cat-purple"></i><span>Lainnya</span><strong>14%</strong></div></div></section>
+          </div>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h2>Aktivitas Terbaru</h2><p>Aktivitas perpustakaan hari ini</p></div><button class="text-button" data-navigate="loans">Lihat semua <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>ANGGOTA</th><th>BUKU</th><th>AKTIVITAS</th><th>WAKTU</th><th>STATUS</th></tr></thead><tbody id="activityTable"></tbody></table></div></section>
+        </section>
+
+        <section class="page-view" id="page-catalog">
+          <div class="page-heading"><div><div class="eyebrow">KOLEKSI PERPUSTAKAAN</div><h1>Katalog Buku</h1><p>Temukan dan kelola koleksi buku perpustakaan.</p></div><button class="button button-primary admin-only" id="addBookButton"><span>＋</span> Tambah buku</button></div>
+          <div class="catalog-summary"><div><strong id="catalogCount">1.248</strong><span>koleksi buku</span></div><div class="summary-separator"></div><div><strong>864</strong><span>judul unik</span></div><div class="summary-separator"></div><div><span class="availability-dot"></span><strong id="availableCount">1.206</strong><span>tersedia</span></div></div>
+          <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="bookSearch" placeholder="Cari judul, pengarang, atau kode buku..."></label><select class="filter-select" id="categoryFilter"><option value="">Semua kategori</option><option>Pelajaran</option><option>Fiksi & Sastra</option><option>Pengetahuan</option><option>Sejarah</option><option>Agama</option></select><select class="filter-select" id="availabilityFilter"><option value="">Semua status</option><option value="available">Tersedia</option><option value="borrowed">Dipinjam</option></select><button class="filter-reset" id="clearFilters">↺ <span>Reset</span></button></div>
+          <div class="book-grid" id="bookGrid"></div>
+        </section>
+
+        <section class="page-view" id="page-members">
+          <div class="page-heading"><div><div class="eyebrow">KOMUNITAS SEKOLAH</div><h1>Data Anggota</h1><p>Kelola informasi siswa, guru, dan kelas.</p></div><button class="button button-primary admin-only" id="addMemberButton"><span>＋</span> Tambah anggota</button></div>
+          <div class="member-stats"><div><span>Total anggota</span><strong id="memberTotal">386</strong></div><div><span>Siswa aktif</span><strong>358</strong></div><div><span>Guru & staf</span><strong>28</strong></div><div><span>Total kelas</span><strong>12</strong></div></div>
+          <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="memberSearch" placeholder="Cari nama, NIS/NIP, atau kelas..."></label><select id="classFilter" class="filter-select"><option value="">Semua kelas</option><option>X IPA 1</option><option>X IPA 2</option><option>XI IPA 1</option><option>XI IPS 1</option><option>XII IPA 1</option><option>Guru</option></select><button class="filter-reset" id="printMemberCards">▣ <span>Cetak kartu</span></button></div>
+          <section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ANGGOTA</th><th>NIS / NIP</th><th>KELAS / JABATAN</th><th>BUKU DIPINJAM</th><th>BERGABUNG</th><th>AKSI</th></tr></thead><tbody id="membersTable"></tbody></table></div><div class="table-footer"><span id="memberResultCount">Menampilkan 6 anggota</span><button class="text-button" id="memberMore">Muat lainnya ↓</button></div></section>
+        </section>
+
+        <section class="page-view" id="page-loans">
+          <div class="page-heading"><div><div class="eyebrow">PEMINJAMAN & PENGEMBALIAN</div><h1>Sirkulasi Buku</h1><p>Pantau transaksi pinjam dan pengembalian koleksi.</p></div><button class="button button-primary admin-only" id="newLoanButton"><span>＋</span> Catat peminjaman</button></div>
+          <div class="loan-summary"><div><span>Semua transaksi</span><strong id="loanTotal">48</strong></div><div><span>Aktif dipinjam</span><strong>42</strong></div><div><span>Terlambat</span><strong class="text-red">4</strong></div><div><span>Dikembalikan hari ini</span><strong>6</strong></div></div>
+          <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="loanSearch" placeholder="Cari nama anggota atau judul buku..."></label><select id="loanStatusFilter" class="filter-select"><option value="">Semua status</option><option value="Menunggu">Menunggu persetujuan</option><option value="Dipinjam">Dipinjam</option><option value="Terlambat">Terlambat</option><option value="Dikembalikan">Dikembalikan</option></select><button class="filter-reset" id="exportLoans">↓ <span>Ekspor</span></button></div>
+          <section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ANGGOTA</th><th>BUKU</th><th>TGL. PINJAM</th><th>JATUH TEMPO</th><th>STATUS</th><th>DENDA</th><th>AKSI</th></tr></thead><tbody id="loansTable"></tbody></table></div></section>
+        </section>
+
+        <section class="page-view" id="page-reports">
+          <div class="page-heading"><div><div class="eyebrow">ANALISIS & REKAP</div><h1>Laporan Perpustakaan</h1><p>Ringkasan data untuk mendukung pengelolaan perpustakaan.</p></div><button class="button button-outline" id="printReport">▣ <span>Cetak laporan</span></button></div>
+          <div class="report-cards"><article><span class="report-icon blue-icon">▤</span><small>Total koleksi buku</small><strong>1.248</strong><span class="report-note">864 judul unik</span></article><article><span class="report-icon green-icon">♙</span><small>Anggota terdaftar</small><strong>386</strong><span class="report-note">358 siswa · 28 guru</span></article><article><span class="report-icon orange-icon">⇄</span><small>Peminjaman aktif</small><strong>42</strong><span class="report-note">4 transaksi terlambat</span></article><article><span class="report-icon violet-icon">↗</span><small>Transaksi bulan ini</small><strong>128</strong><span class="report-note">+12% dari bulan lalu</span></article></div>
+          <section class="panel report-panel"><div class="panel-heading"><div><h2>Rekap Sirkulasi</h2><p>Pilih jenis laporan dan rentang waktu yang dibutuhkan.</p></div></div><div class="report-controls"><label>Jenis laporan<select id="reportType"><option value="loans">Peminjaman & pengembalian</option><option value="books">Data koleksi buku</option><option value="members">Data anggota</option><option value="overdue">Daftar keterlambatan</option></select></label><label>Periode<select id="reportPeriod"><option>Bulan ini — Mei 2025</option><option>3 bulan terakhir</option><option>Semester ini</option><option>Tahun ini — 2025</option><option>Semua waktu</option></select></label><button class="button button-primary" id="downloadReport">↓ Unduh CSV / Excel</button></div></section>
+          <section class="panel report-panel"><div class="panel-heading"><div><h2>Ringkasan Keterlambatan</h2><p>Anggota yang perlu mengembalikan buku.</p></div><span class="status-pill status-overdue">4 terlambat</span></div><div class="table-scroll"><table><thead><tr><th>ANGGOTA</th><th>BUKU</th><th>TERLAMBAT</th><th>ESTIMASI DENDA</th></tr></thead><tbody id="overdueTable"></tbody></table></div></section>
+        </section>
+
+        <section class="page-view" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">KONFIGURASI SISTEM</div><h1>Pengaturan</h1><p>Atur identitas sekolah, kebijakan peminjaman, dan akun.</p></div></div>
+          <div class="settings-layout"><nav class="settings-nav"><button class="settings-tab active" data-settings="identity">Identitas sekolah</button><button class="settings-tab" data-settings="circulation">Kebijakan peminjaman</button><button class="settings-tab" data-settings="account">Akun & keamanan</button></nav>
+            <div class="settings-content">
+              <form class="panel settings-form settings-section active" id="identitySettings"><div class="panel-heading"><div><h2>Identitas Sekolah & Perpustakaan</h2><p>Informasi ini akan tampil pada kartu anggota dan laporan.</p></div></div><label>Nama sekolah<input name="schoolName" value="SMAN 2 Pangkep"></label><label>Nama perpustakaan<input name="libraryName" value="Perpustakaan Lentera Ilmu"></label><label>Alamat sekolah<input name="address" value="Jl. Pendidikan No. 2, Pangkajene, Kab. Pangkep"></label><label>Logo sekolah<div class="upload-row"><span class="school-avatar">S</span><span>Logo sekolah<br><small>PNG atau JPG, maks. 2 MB</small></span><input type="file" id="logoUpload" accept="image/png,image/jpeg,image/svg+xml"></div></label><button type="submit" class="button button-primary">Simpan perubahan</button></form>
+              <form class="panel settings-form settings-section" id="circulationSettings"><div class="panel-heading"><div><h2>Kebijakan Peminjaman</h2><p>Ketentuan yang berlaku untuk transaksi sirkulasi.</p></div></div><label>Batas lama peminjaman (hari)<input name="loanDays" type="number" min="1" max="90" value="7"></label><label>Maksimal buku per anggota<input name="maxBooks" type="number" min="1" max="20" value="3"></label><label>Denda keterlambatan per hari (Rp)<input name="fineRate" type="number" min="0" step="500" value="1000"></label><button type="submit" class="button button-primary">Simpan perubahan</button></form>
+              <form class="panel settings-form settings-section" id="accountSettings"><div class="panel-heading"><div><h2>Akun & Keamanan</h2><p>Kelola akun administrator perpustakaan.</p></div></div><label>Nama administrator<input name="adminName" value="Rahma Aulia"></label><label>Username<input name="adminUsername" value="admin"></label><label>Kata sandi baru<input name="adminPassword" type="password" placeholder="Kosongkan jika tidak ingin mengubah"></label><button type="submit" class="button button-primary">Simpan perubahan</button></form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
